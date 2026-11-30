@@ -461,6 +461,15 @@ def create_app(engine: SimulationEngine | None = None,
         except GameError as e:
             raise HTTPException(409, str(e))
 
+    @app.get("/api/games/{game_id}/scenario")
+    async def game_scenario(game_id: str):
+        """The scenario as it would be launched now: the DM's plus one agent per player."""
+        game = _game_or_404(game_id)
+        record = _get_store().get(game["scenario_id"])
+        if not record:
+            raise HTTPException(422, "El escenario de esta partida ya no existe.")
+        return _games().build_scenario(game, record["data"])
+
     @app.post("/api/games/{game_id}/launch")
     async def launch_game(game_id: str, payload: dict = Body(default={})):
         game = _game_or_404(game_id)

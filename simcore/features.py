@@ -33,6 +33,7 @@ FEATURES = [
     "economy",  # locations[].market, buy/sell, prices/markets effects, when.wealth, own_territory
     "recovery",  # knockout.recovery, exhaustion_recovery, by/how on knockouts and deaths, rivals
     "speech_deals",  # deals put into words, speech rolls with effects (deal, fled, angered), truncated
+    "game_export",  # GET /api/games/{id}/scenario: the scenario with the players' agents
 ]
 
 

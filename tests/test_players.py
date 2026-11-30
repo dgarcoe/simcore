@@ -237,6 +237,9 @@ def test_bots_through_the_api_and_into_the_run(tmp_path, monkeypatch):
         assert {b["agent"]["faction"] for b in bots} <= {"Motoristas", "Puerto"}
         assert dm.post(f"/api/games/{game['id']}/bots", json={"count": 0}).status_code == 422
         names = {b["agent"]["name"] for b in bots}
+        exported = dm.get(f"/api/games/{game['id']}/scenario").json()
+        assert names <= {a["name"] for a in exported["agents"]}
+        assert dm.get("/api/games/nope/scenario").status_code == 404
         r = dm.post(f"/api/games/{game['id']}/launch", json={"demo": True, "speed": 0})
         assert r.status_code == 200
         engine_agents = None
